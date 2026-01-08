@@ -4,14 +4,12 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.http.MediaType;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
@@ -47,11 +45,11 @@ class ApiConsumerApplicationTests {
                 .willReturn(aResponse()
                         .withStatus(404)
                         .withHeader("Content-Type", "application/json")
-                        .withBody("{\"message\":\"Not Found\"}")));
+                        .withBody("{\"message\":\"User not found\"}")));
 
-        mockMvc.perform(get("/repos").param("login", "notExistingUser"))
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/repos").param("login", "notExistingUser"))
                 .andExpect(status().isNotFound())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("Not Found")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("User not found")));
     }
 
     @Test
@@ -78,7 +76,7 @@ class ApiConsumerApplicationTests {
                         ]
                         """)));
 
-        mockMvc.perform(get("/repos").param("login", "octo"))
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/repos").param("login", "octo"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("repo-FORK"))))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("repo-A")))

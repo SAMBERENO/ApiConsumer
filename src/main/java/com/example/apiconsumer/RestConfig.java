@@ -15,6 +15,7 @@ public class RestConfig {
     public RestClient restClient() {
         return RestClient.builder()
                 .baseUrl(apiBaseUrl)
+                .defaultHeader("User-Agent", "ApiConsumer")
                 .build();
     }
 

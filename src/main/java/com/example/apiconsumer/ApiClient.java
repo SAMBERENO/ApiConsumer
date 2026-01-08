@@ -9,6 +9,7 @@ import java.util.List;
 public class ApiClient {
 
     private final RestClient restClient;
+    private final ExtractMessage extract = new ExtractMessage();
 
     public ApiClient(RestClient restClient) {this.restClient = restClient;}
 
@@ -20,7 +21,9 @@ public class ApiClient {
                     .retrieve()
                     .body(GitHubRepo[].class);
         } catch (HttpClientErrorException.NotFound e){
-            throw new GitHubUserNotFoundException(e.getResponseBodyAsString());
+            String raw = e.getResponseBodyAsString();
+            String msg = extract.extractMessage(raw);
+            throw new GitHubUserNotFoundException(msg);
         }
     }
 
@@ -32,7 +35,9 @@ public class ApiClient {
                     .retrieve()
                     .body(GitHubBranch[].class);
         } catch (HttpClientErrorException.NotFound e){
-            throw new GitHubUserNotFoundException(e.getResponseBodyAsString());
+            String raw = e.getResponseBodyAsString();
+            String msg = extract.extractMessage(raw);
+            throw new GitHubUserNotFoundException(msg);
         }
     }
 
