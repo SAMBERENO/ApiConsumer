@@ -3,7 +3,6 @@ package com.example.apiconsumer;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import java.util.List;
 
 @Service
 public class ApiClient {
